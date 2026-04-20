@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Just a Question 😊</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+    }
+
+    .card {
+      background: white;
+      padding: 30px 25px 35px;
+      border-radius: 20px;
+      text-align: center;
+      width: 320px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      position: relative;
+    }
+
+    h1 {
+      font-size: 22px;
+      margin-bottom: 15px;
+    }
+
+    img {
+      width: 200px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      margin-top: 25px;
+      position: relative;
+      height: 60px;
+    }
+
+    button {
+      padding: 10px 22px;
+      font-size: 16px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    #yesBtn {
+      background-color: #4CAF50;
+      color: white;
+    }
+
+    #noBtn {
+      background-color: #f44336;
+      color: white;
+      position: absolute;
+    }
+
+    .result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #e91e63;
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h1>Will you be my best friend? 💖</h1>
+
+    <!-- GIF (you can replace with any GIF URL) -->
+    <img id="mainGif"
+      src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExb3VqZ2Q4c3l2a3B0bW9mZ2N6a2l2c2J2aG9lZ2N0Z2V5d3p3eCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/l0HlBO7eyXzSZkJri/giphy.gif"
+      alt="man proposing gif">
+
+    <div class="buttons">
+      <button id="yesBtn">Yes 😊</button>
+      <button id="noBtn">No 😢</button>
+    </div>
+
+    <div class="result" id="result">Yay! That made my day 💕</div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const result = document.getElementById('result');
+
+    // Initial position of NO button
+    noBtn.style.left = '180px';
+
+    noBtn.addEventListener('mouseover', () => {
+      const card = document.querySelector('.card');
+      const maxX = card.clientWidth - noBtn.clientWidth - 20;
+      const maxY = card.clientHeight - noBtn.clientHeight - 20;
+
+      const randomX = Math.random() * maxX;
+      const randomY = Math.random() * maxY;
+
+      const rotation = Math.floor(Math.random() * 360);
+
+      noBtn.style.left = randomX + 'px';
+      noBtn.style.top = randomY + 'px';
+      noBtn.style.transform = `rotate(${rotation}deg)`;
+    });
+
+    yesBtn.addEventListener('click', () => {
+      result.style.display = 'block';
+      // change GIF after YES
+      document.getElementById('mainGif').src = 'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExY2x1eG9pM2F4Z2RrZ3JqY3k4bG9qN2ZyY2p0a2t6d3BzZ3p6ZyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/3oriO0OEd9QIDdllqo/giphy.gif';
+    });
+  </script>
+
+</body>
+
+</html>
